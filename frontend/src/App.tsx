@@ -7,6 +7,7 @@ import {
 
 import GameCanvas from "./components/GameCanvas";
 import CodiInfo from "./components/CodiInfo";
+import Checkout from "./components/Checkout";
 
 import "./App.css";
 
@@ -173,6 +174,8 @@ function App() {
           demostrativos
         </span>
       </footer>
+
+     <Checkout />
 
       <CodiInfo
         open={codiOpen}

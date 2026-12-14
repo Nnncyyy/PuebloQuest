@@ -88,6 +88,13 @@ export class PuebloScene extends Phaser.Scene {
     super("PuebloScene");
   }
 
+  // pq03-art-v1
+  preload(): void {
+    for (const key of ["catedral", "palacio", "cafe", "artesanias", "antojitos", "souvenirs", "pavement", "tree", "kiosk"]) {
+      this.load.image("pq-art-" + key, import.meta.env.BASE_URL + "assets/pq03/" + key + ".png");
+    }
+  }
+
   create(): void {
     this.points = [];
     this.visited.clear();
@@ -230,56 +237,8 @@ export class PuebloScene extends Phaser.Scene {
     this.obstacles.add(zone);
   }
 
-  private stoneArea(
-    x: number,
-    y: number,
-    width: number,
-    height: number,
-    color: number = 0xd4c9ae
-  ): void {
-    const g = this.add.graphics();
-
-    g.fillStyle(color);
-    g.fillRect(x, y, width, height);
-
-    g.lineStyle(1, 0x9c927c, 0.35);
-
-    const tileWidth = 48;
-    const tileHeight = 30;
-
-    for (
-      let row = 0;
-      row < height / tileHeight;
-      row++
-    ) {
-      const tileY = y + row * tileHeight;
-
-      g.lineBetween(
-        x,
-        tileY,
-        x + width,
-        tileY
-      );
-
-      const offset =
-        row % 2 === 0 ? 0 : tileWidth / 2;
-
-      for (
-        let tileX = x + offset;
-        tileX < x + width;
-        tileX += tileWidth
-      ) {
-        g.lineBetween(
-          tileX,
-          tileY,
-          tileX,
-          Math.min(
-            tileY + tileHeight,
-            y + height
-          )
-        );
-      }
-    }
+  private stoneArea(x: number, y: number, width: number, height: number, color: number = 0xd4c9ae): void {
+    this.add.tileSprite(x + width / 2, y + height / 2, width, height, "pq-art-pavement").setTileScale(2, 2).setTint(color === 0xd4c9ae ? 0xffffff : color === 0xded2b8 ? 0xffffff : 0xeee4d4);
   }
 
   private createLabel(
@@ -547,168 +506,11 @@ export class PuebloScene extends Phaser.Scene {
   // =====================================
 
   private createCathedral(): void {
-    const x = 960;
-    const y = 165;
-
-    this.add.rectangle(
-      x + 15,
-      y + 25,
-      720,
-      240,
-      0x5d584d,
-      0.3
-    );
-
-    // Cuerpo principal.
-    this.add.rectangle(
-      x,
-      y,
-      700,
-      240,
-      0xbfb29b
-    ).setStrokeStyle(5, 0x847865);
-
-    // Molduras.
-    for (const offset of [-75, 0, 70]) {
-      this.add.rectangle(
-        x,
-        y + offset,
-        700,
-        12,
-        0x968871
-      );
-    }
-
-    // Torres laterales.
-    for (const side of [-1, 1]) {
-      const towerX = x + side * 270;
-
-      this.add.rectangle(
-        towerX,
-        y - 35,
-        118,
-        280,
-        0xada28e
-      ).setStrokeStyle(4, 0x7b6f60);
-
-      this.add.rectangle(
-        towerX,
-        y - 95,
-        75,
-        67,
-        0x625a4b
-      ).setStrokeStyle(9, 0xcfc2aa);
-
-      this.add.circle(
-        towerX,
-        y - 165,
-        52,
-        0x867d6c
-      );
-
-      this.add.rectangle(
-        towerX,
-        y - 212,
-        7,
-        42,
-        0x635c4e
-      );
-
-      this.add.rectangle(
-        towerX,
-        y - 208,
-        25,
-        6,
-        0x635c4e
-      );
-    }
-
-    // Acceso principal.
-    this.add.rectangle(
-      x,
-      y + 62,
-      100,
-      115,
-      0x655448
-    ).setStrokeStyle(9, 0xe0d0b4);
-
-    this.add.arc(
-      x,
-      y + 7,
-      50,
-      180,
-      360,
-      false,
-      0x655448
-    );
-
-    // Portadas laterales.
-    for (const offset of [-150, 150]) {
-      this.add.rectangle(
-        x + offset,
-        y + 65,
-        66,
-        88,
-        0x716252
-      ).setStrokeStyle(7, 0xd5c5ac);
-    }
-
-    // Columnas.
-    for (const offset of [
-      -210, -95, 95, 210,
-    ]) {
-      this.add.rectangle(
-        x + offset,
-        y + 20,
-        20,
-        175,
-        0xd0c1a7
-      );
-
-      this.add.rectangle(
-        x + offset,
-        y - 72,
-        34,
-        13,
-        0x8b7b65
-      );
-    }
-
-    // Escalinata.
-    for (let i = 0; i < 4; i++) {
-      this.add.rectangle(
-        x,
-        y + 127 + i * 9,
-        510 + i * 20,
-        9,
-        i % 2 === 0
-          ? 0xc8bba3
-          : 0xa89b82
-      );
-    }
-
-    this.addCollider(
-      x,
-      y + 5,
-      700,
-      240
-    );
-
-    this.createLabel(
-      x,
-      326,
-      "CATEDRAL METROPOLITANA"
-    );
-
-    this.points.push({
-      id: "catedral",
-      name: "Catedral Metropolitana",
-      x: 960,
-      y: 365,
-      type: "landmark",
-      message:
-        "La Catedral Metropolitana es uno de los principales monumentos históricos del Zócalo.",
-    });
+    this.add.image(960, 150, "pq-art-catedral").setDisplaySize(720, 348);
+    this.addCollider(960, 170, 700, 240);
+    this.createLabel(960, 326, "CATEDRAL METROPOLITANA");
+    this.interactionMarker(960, 365);
+    this.points.push({id:"catedral",name:"Catedral Metropolitana",x:960,y:365,type:"landmark",message:"La Catedral Metropolitana es uno de los principales monumentos históricos del Zócalo."});
   }
 
   // =====================================
@@ -716,99 +518,11 @@ export class PuebloScene extends Phaser.Scene {
   // =====================================
 
   private createPalacioNacional(): void {
-    const x = 1670;
-    const y = 660;
-
-    this.add.rectangle(
-      x + 15,
-      y + 15,
-      330,
-      770,
-      0x675a4c,
-      0.25
-    );
-
-    this.add.rectangle(
-      x,
-      y,
-      320,
-      760,
-      0xb98268
-    ).setStrokeStyle(5, 0x886151);
-
-    // Molduras arquitectonicas.
-    for (let i = 0; i < 3; i++) {
-      this.add.rectangle(
-        x - 115 + i * 115,
-        y,
-        12,
-        760,
-        0xe1c0a3
-      );
-    }
-
-    // Ventanas y balcones.
-    for (let i = 0; i < 9; i++) {
-      const wy = y - 325 + i * 80;
-
-      for (const offset of [-72, 45]) {
-        this.add.rectangle(
-          x + offset,
-          wy,
-          50,
-          40,
-          0x5a5147
-        ).setStrokeStyle(6, 0xdac2a5);
-
-        this.add.rectangle(
-          x + offset,
-          wy + 26,
-          62,
-          7,
-          0x4c4944
-        );
-      }
-    }
-
-    this.add.rectangle(
-      x - 155,
-      y,
-      20,
-      760,
-      0xd8b69a
-    );
-
-    // Puerta representativa.
-    this.add.rectangle(
-      x - 75,
-      y + 30,
-      75,
-      95,
-      0x554639
-    ).setStrokeStyle(7, 0xd8b69a);
-
-    this.addCollider(
-      x,
-      y,
-      320,
-      760
-    );
-
-    this.createLabel(
-      x,
-      1060,
-      "PALACIO NACIONAL"
-    );
-
-    this.points.push({
-      id: "palacio",
-      name: "Palacio Nacional",
-      x: 1450,
-      y: 670,
-      type: "landmark",
-      message:
-        "Palacio Nacional forma parte del patrimonio histórico y político de México.",
-    });
+    this.add.image(1670, 660, "pq-art-palacio").setDisplaySize(330, 780);
+    this.addCollider(1670, 660, 320, 760);
+    this.createLabel(1670, 1060, "PALACIO NACIONAL");
+    this.interactionMarker(1450, 670);
+    this.points.push({id:"palacio",name:"Palacio Nacional",x:1450,y:670,type:"landmark",message:"Palacio Nacional forma parte del patrimonio histórico y político de México."});
   }
 
   // =====================================
@@ -821,184 +535,17 @@ export class PuebloScene extends Phaser.Scene {
     }
   }
 
-  private createShop(
-    merchant: Merchant
-  ): void {
-    const { x, y, color, name } = merchant;
-
-    const width = 260;
-
-    // Sombra del edificio.
-    this.add.rectangle(
-      x + 12,
-      y + 18,
-      width,
-      195,
-      0x685d4c,
-      0.3
-    );
-
-    // Fachada.
-    this.add.rectangle(
-      x,
-      y,
-      width,
-      190,
-      0xf0dfbe
-    ).setStrokeStyle(4, 0x998369);
-
-    // Techo.
-    this.add.rectangle(
-      x,
-      y - 90,
-      width + 22,
-      62,
-      color
-    ).setStrokeStyle(4, 0x66564a);
-
-    // Textura del techo.
-    for (
-      let offset = -125;
-      offset <= 125;
-      offset += 22
-    ) {
-      this.add.rectangle(
-        x + offset,
-        y - 90,
-        3,
-        57,
-        0x493c34,
-        0.22
-      );
-    }
-
-    // Moldura.
-    this.add.rectangle(
-      x,
-      y - 55,
-      width + 12,
-      12,
-      0xa38a6d
-    );
-
-    // Ventanas superiores.
-    for (const offset of [-85, 0, 85]) {
-      this.add.rectangle(
-        x + offset,
-        y - 21,
-        45,
-        42,
-        0x648c92
-      ).setStrokeStyle(5, 0x88765e);
-
-      this.add.rectangle(
-        x + offset,
-        y - 21,
-        3,
-        36,
-        0xe2d6bf
-      );
-    }
-
-    // Toldo.
-    for (let i = 0; i < 10; i++) {
-      this.add.rectangle(
-        x - 110 + i * 24,
-        y + 15,
-        24,
-        28,
-        i % 2 === 0 ? color : 0xf6e7cb
-      );
-    }
-
-    // Escaparates.
-    for (const offset of [-80, 80]) {
-      this.add.rectangle(
-        x + offset,
-        y + 57,
-        65,
-        53,
-        0x7eb4bc
-      ).setStrokeStyle(5, 0x79634d);
-
-      this.add.rectangle(
-        x + offset,
-        y + 57,
-        3,
-        48,
-        0xdce6dc
-      );
-    }
-
-    // Puerta.
-    this.add.rectangle(
-      x,
-      y + 61,
-      47,
-      67,
-      0x6a503b
-    );
-
-    this.add.circle(
-      x + 13,
-      y + 66,
-      3,
-      0xd3b16d
-    );
-
-    // Letrero.
-    this.createLabel(
-      x,
-      y - 53,
-      name
-    );
-
-    // Banqueta de acceso.
-    this.stoneArea(
-      x - 100,
-      y + 96,
-      200,
-      45
-    );
-
-    this.addCollider(
-      x,
-      y,
-      width,
-      190
-    );
-
-    // Macetas fuera de la entrada.
-    this.createPlanter(
-      x - 107,
-      y + 112
-    );
-
-    this.createPlanter(
-      x + 107,
-      y + 112
-    );
-
-    // NPC comerciante.
-    this.createNPC(
-      x - 65,
-      y + 150,
-      color
-    );
-
-    this.interactionMarker(
-      x,
-      y + 148
-    );
-
-    this.points.push({
-      id: merchant.id,
-      name,
-      x,
-      y: y + 148,
-      type: "merchant",
-      message: merchant.message,
-    });
+  private createShop(merchant: Merchant): void {
+    const {x,y,color,name}=merchant;
+    this.stoneArea(x-100,y+96,200,45);
+    this.add.image(x,y-12,"pq-art-"+merchant.id).setDisplaySize(288,240);
+    this.createLabel(x,y-53,name);
+    this.addCollider(x,y,260,190);
+    this.createPlanter(x-107,y+112);
+    this.createPlanter(x+107,y+112);
+    this.createNPC(x-65,y+150,color);
+    this.interactionMarker(x,y+148);
+    this.points.push({id:merchant.id,name,x,y:y+148,type:"merchant",message:merchant.message});
   }
 
   // =====================================
@@ -1034,50 +581,9 @@ export class PuebloScene extends Phaser.Scene {
     ).setDepth(y + 2);
   }
 
-  private createTree(
-    x: number,
-    y: number
-  ): void {
-    this.add.ellipse(
-      x + 12,
-      y + 17,
-      82,
-      34,
-      0x4e513f,
-      0.22
-    );
-
-    this.add.rectangle(
-      x,
-      y,
-      14,
-      60,
-      0x79563d
-    ).setDepth(y);
-
-    const canopy = this.add.container(
-      x,
-      y - 30
-    );
-
-    const leaves = [
-      this.add.circle(0, 0, 37, 0x486844),
-      this.add.circle(-15, -15, 27, 0x698c50),
-      this.add.circle(15, -8, 29, 0x567c48),
-      this.add.circle(-8, -23, 19, 0x87a75d),
-      this.add.circle(10, 14, 23, 0x527448),
-    ];
-
-    canopy.add(leaves);
-    canopy.setDepth(y + 25);
-
-    // Solo el tronco bloquea el paso.
-    this.addCollider(
-      x,
-      y + 17,
-      18,
-      18
-    );
+  private createTree(x: number, y: number): void {
+    this.add.image(x,y-30,"pq-art-tree").setDisplaySize(96,128).setDepth(y+25);
+    this.addCollider(x,y+17,18,18);
   }
 
   private createLamp(
@@ -1272,79 +778,12 @@ export class PuebloScene extends Phaser.Scene {
   // =====================================
 
   private createCodiModule(): void {
-    const x = 1630;
-    const y = 1220;
-
-    this.add.rectangle(
-      x,
-      y,
-      240,
-      145,
-      0x285f52
-    ).setStrokeStyle(5, 0x183e36);
-
-    this.add.rectangle(
-      x,
-      y - 72,
-      260,
-      27,
-      0x39796a
-    );
-
-    this.add.text(
-      x,
-      y - 40,
-      "CoDi",
-      {
-        fontFamily: "monospace",
-        fontSize: "34px",
-        fontStyle: "bold",
-        color: "#ffffff",
-      }
-    ).setOrigin(0.5);
-
-    this.add.text(
-      x,
-      y + 5,
-      "COBRO DIGITAL",
-      {
-        fontFamily: "monospace",
-        fontSize: "16px",
-        color: "#d2ecdc",
-      }
-    ).setOrigin(0.5);
-
-    this.add.text(
-      x,
-      y + 36,
-      "Punto informativo",
-      {
-        fontSize: "13px",
-        color: "#d2ecdc",
-      }
-    ).setOrigin(0.5);
-
-    this.addCollider(
-      x,
-      y,
-      240,
-      145
-    );
-
-    this.interactionMarker(
-      x,
-      y + 105
-    );
-
-    this.points.push({
-      id: "codi",
-      name: "Módulo CoDi",
-      x,
-      y: y + 105,
-      type: "codi",
-      message:
-        "Descubre cómo los pagos digitales pueden impulsar el comercio local.",
-    });
+    const x=1630,y=1220;
+    this.add.image(x,y,"pq-art-kiosk").setDisplaySize(240,192);
+    this.createLabel(x,y-90,"CoDi · Punto informativo");
+    this.addCollider(x,y,240,145);
+    this.interactionMarker(x,y+105);
+    this.points.push({id:"codi",name:"Módulo CoDi",x,y:y+105,type:"codi",message:"Descubre cómo los pagos digitales pueden impulsar el comercio local."});
   }
 
   // =====================================
@@ -1561,8 +1000,15 @@ export class PuebloScene extends Phaser.Scene {
     point: InteractionPoint
   ): void {
     if (point.type === "merchant") {
-      this.visitMerchant(point);
-      return;
+    this.visitMerchant(point);
+
+    window.dispatchEvent(
+        new CustomEvent("puebloquest:shop", {
+        detail: point.id,
+            })
+        );
+
+    return;
     }
 
     if (point.type === "codi") {
