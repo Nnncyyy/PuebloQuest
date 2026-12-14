@@ -1,3 +1,4 @@
+import { UnifiedHUD } from "../systems/UnifiedHUD";
 import { discover, stats, chapterShops } from "../systems/Progress";
 
 import Phaser from "phaser";
@@ -23,6 +24,8 @@ interface InteractionPoint {
 }
 
 export class PuebloScene extends Phaser.Scene {
+ private pq12Hud?: UnifiedHUD;
+
   private readonly WORLD_WIDTH = 1920;
   private readonly WORLD_HEIGHT = 1400;
 
@@ -92,6 +95,10 @@ export class PuebloScene extends Phaser.Scene {
 
   // pq03-art-v1
   preload(): void {
+ // PQ13B ACTIVE
+ for(let i=0;i<11;i++)if(!this.textures.exists('pq13b-npc-'+i))this.load.image('pq13b-npc-'+i,import.meta.env.BASE_URL+'assets/pq13b/npc'+i+'.png');
+ if(!this.textures.exists('pq13b-kiosk'))this.load.image('pq13b-kiosk',import.meta.env.BASE_URL+'assets/pq11/codi_kiosk_premium.png');
+
     // PQ11 ART
     this.load.image("pq11-lamp",import.meta.env.BASE_URL+"assets/pq11/lamp_post_hd.png");
     if (!this.textures.exists('pq11-hero')) this.load.spritesheet('pq11-hero', import.meta.env.BASE_URL+'assets/pq11/hero_native.png',{frameWidth:32,frameHeight:48});
@@ -108,6 +115,8 @@ export class PuebloScene extends Phaser.Scene {
   }
 
   create(): void {
+ this.pq12Hud=undefined;
+
     this.points = [];
     this.visited = new Set(stats().found.filter(id=>chapterShops[0].includes(id)));
     this.xp = stats().xp;
@@ -676,7 +685,7 @@ export class PuebloScene extends Phaser.Scene {
 
   private createNPC(x: number, y: number, color: number): void {
     const index = Math.abs(color) % 4;
-    this.add.image(x,y,'pq11-citizen-'+index).setDisplaySize(40,60).setDepth(y+25);
+    this.add.image(x,y,'pq13b-npc-'+([0,1,2,4][index] ?? 0)).setDisplaySize(40,60).setDepth(y+25);
   }
 
   private createGuide(): void {
@@ -971,6 +980,8 @@ export class PuebloScene extends Phaser.Scene {
   }
 
   update(): void {
+ if(this.player && this.dialogue && this.interactionHint){if(!this.pq12Hud)this.pq12Hud=new UnifiedHUD(this,1);this.pq12Hud.update(this.player,this.points,this.dialogue.text,this.interactionHint.visible?this.interactionHint.text:"");}
+
     if (
       !this.player ||
       !this.interactionHint

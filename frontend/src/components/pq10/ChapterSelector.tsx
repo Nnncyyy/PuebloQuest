@@ -23,7 +23,7 @@ export default function ChapterSelector({ chapters, active, onSelect }: Props) {
           className={`pq10-chapter-card ${active === chapter.key ? "active" : ""}`}
           onClick={() => onSelect(chapter.key)}
         >
-          <div className="pq10-card-top">{chapter.key}</div>
+          <img className="pq13b-chapter-preview" src={import.meta.env.BASE_URL+"assets/pq13b/chapter"+chapter.key+".png"} alt="Ilustración conceptual del capítulo" /><div className="pq10-card-top">{chapter.key}</div>
           <strong>{chapter.title}</strong>
           <span>{chapter.subtitle}</span>
           <em>{chapter.unlocked === false ? "Próximamente" : "Disponible"}</em>
