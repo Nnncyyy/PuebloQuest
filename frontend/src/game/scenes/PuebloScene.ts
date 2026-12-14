@@ -26,6 +26,7 @@ export class PuebloScene extends Phaser.Scene {
   private readonly WORLD_HEIGHT = 1400;
 
   private player!: Player;
+  private pqLastPosition = -1000;
   private obstacles!: Phaser.Physics.Arcade.StaticGroup;
 
   private interactionKey!: Phaser.Input.Keyboard.Key;
@@ -999,6 +1000,7 @@ export class PuebloScene extends Phaser.Scene {
   private interact(
     point: InteractionPoint
   ): void {
+    window.dispatchEvent(new CustomEvent("pq:visit", {detail: point.id}));
     if (point.type === "merchant") {
     this.visitMerchant(point);
 
@@ -1039,6 +1041,10 @@ export class PuebloScene extends Phaser.Scene {
     }
 
     this.player.update();
+    if (this.time.now - this.pqLastPosition > 350) {
+      this.pqLastPosition = this.time.now;
+      window.dispatchEvent(new CustomEvent("pq:position", {detail: {x: this.player.x, y: this.player.y}}));
+    }
 
     let nearby:
       | InteractionPoint

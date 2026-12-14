@@ -1,3 +1,4 @@
+import Explorer from "./components/Explorer";
 
 import {
   useEffect,
@@ -12,6 +13,7 @@ import Checkout from "./components/Checkout";
 import "./App.css";
 
 function App() {
+  const [chapterNumber, setChapterNumber] = useState(1);
   const [codiOpen, setCodiOpen] =
     useState(false);
 
@@ -83,10 +85,16 @@ function App() {
         </span>
       </header>
 
+      <nav className="nav-actions" aria-label="Capítulos jugables" style={{marginBottom:16,flexWrap:'wrap'}}>
+        <button className="codi-button" disabled={chapterNumber===1} onClick={()=>setChapterNumber(1)}>I · Zócalo</button>
+        <button className="codi-button" disabled={chapterNumber===2} onClick={()=>setChapterNumber(2)}>II · Barrio Chino y Alameda</button>
+        <span className="location">{chapterNumber===1?'Centro Histórico':'Sabores del mundo'}</span>
+      </nav>
       <section className="game-frame">
-        <GameCanvas />
+        <GameCanvas key={chapterNumber} chapter={chapterNumber} />
       </section>
 
+      {chapterNumber === 1 && <Explorer />}
       <section className="game-bottom">
         <div className="controls">
           <span>

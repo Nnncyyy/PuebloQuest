@@ -1,9 +1,10 @@
+import { BarrioScene } from "../scenes/BarrioScene";
 
 import Phaser from "phaser";
 import { PuebloScene } from "../scenes/PuebloScene";
 
 export function createGameConfig(
-  parent: HTMLElement
+  parent: HTMLElement, chapter = 1
 ): Phaser.Types.Core.GameConfig {
   return {
     type: Phaser.AUTO,
@@ -29,6 +30,6 @@ export function createGameConfig(
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
 
-    scene: [PuebloScene],
+    scene: [chapter === 2 ? BarrioScene : PuebloScene],
   };
 }
