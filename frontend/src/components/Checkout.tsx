@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import './Checkout.css';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 type Order = {id:string;image:string;status:string;expires:number};
-const catalogs: Record<string,string[]> = {dragon:["Platillos chinos","Dim sum"],te:["Té verde","Infusiones"],dulces:["Dulces asiáticos","Snacks"],farol:["Faroles","Recuerdos"],cafe:['Café mexicano','Pan dulce'],artesanias:['Cerámica','Textiles'],antojitos:['Tacos','Quesadillas'],souvenirs:['Postales','Recuerdos']};
+const catalogs: Record<string,string[]> = {vinilo:["Discos","Vinilos"],jacaranda:["Ilustraciones","Diseño"],libreria:["Libros","Revistas"],atelier:["Moda","Accesorios"],dragon:["Platillos chinos","Dim sum"],te:["Té verde","Infusiones"],dulces:["Dulces asiáticos","Snacks"],farol:["Faroles","Recuerdos"],cafe:['Café mexicano','Pan dulce'],artesanias:['Cerámica','Textiles'],antojitos:['Tacos','Quesadillas'],souvenirs:['Postales','Recuerdos']};
 async function request(path:string,options?:RequestInit) {
  const r=await fetch(API+path,options); const data=await r.json(); if(!r.ok) throw new Error(typeof data.detail==='string'?data.detail:'Error de conexión'); return data;
 }

@@ -1,3 +1,4 @@
+import { discover, stats, chapterShops } from "../systems/Progress";
 
 import Phaser from "phaser";
 import { Player } from "../entities/Player";
@@ -98,9 +99,9 @@ export class PuebloScene extends Phaser.Scene {
 
   create(): void {
     this.points = [];
-    this.visited.clear();
-    this.xp = 0;
-    this.questCompleted = false;
+    this.visited = new Set(stats().found.filter(id=>chapterShops[0].includes(id)));
+    this.xp = stats().xp;
+    this.questCompleted = this.visited.size >= 3;
 
     this.physics.world.setBounds(
       0,
@@ -155,6 +156,7 @@ export class PuebloScene extends Phaser.Scene {
       );
 
     this.createInterface();
+    this.updateProgress();
   }
 
   // =====================================
@@ -942,7 +944,7 @@ export class PuebloScene extends Phaser.Scene {
   ): void {
     if (!this.visited.has(point.id)) {
       this.visited.add(point.id);
-      this.xp += 25;
+      this.xp = stats().xp;
 
       this.dialogue.setText(
         `${point.name}: ${point.message}\n+25 XP · Nuevo comercio descubierto.`
@@ -958,7 +960,7 @@ export class PuebloScene extends Phaser.Scene {
       !this.questCompleted
     ) {
       this.questCompleted = true;
-      this.xp += 50;
+      this.xp = stats().xp;
 
       this.dialogue.setText(
         "¡Misión completada! Obtuviste el sello Explorador del Centro y 50 XP adicionales."
@@ -1000,6 +1002,7 @@ export class PuebloScene extends Phaser.Scene {
   private interact(
     point: InteractionPoint
   ): void {
+    if (point.type !== "guide") discover(point.id);
     window.dispatchEvent(new CustomEvent("pq:visit", {detail: point.id}));
     if (point.type === "merchant") {
     this.visitMerchant(point);

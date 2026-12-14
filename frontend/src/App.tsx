@@ -1,3 +1,4 @@
+import GlobalProgress from "./components/GlobalProgress";
 import Explorer from "./components/Explorer";
 
 import {
@@ -88,12 +89,14 @@ function App() {
       <nav className="nav-actions" aria-label="Capítulos jugables" style={{marginBottom:16,flexWrap:'wrap'}}>
         <button className="codi-button" disabled={chapterNumber===1} onClick={()=>setChapterNumber(1)}>I · Zócalo</button>
         <button className="codi-button" disabled={chapterNumber===2} onClick={()=>setChapterNumber(2)}>II · Barrio Chino y Alameda</button>
-        <span className="location">{chapterNumber===1?'Centro Histórico':'Sabores del mundo'}</span>
+        <button className="codi-button" disabled={chapterNumber===3} onClick={()=>setChapterNumber(3)}>III · Roma-Condesa</button>
+        <span className="location">{chapterNumber===1?'Centro Histórico':chapterNumber===2?'Sabores del mundo':'Distrito creativo'}</span>
       </nav>
       <section className="game-frame">
         <GameCanvas key={chapterNumber} chapter={chapterNumber} />
       </section>
 
+      <GlobalProgress />
       {chapterNumber === 1 && <Explorer />}
       <section className="game-bottom">
         <div className="controls">
@@ -178,7 +181,7 @@ function App() {
         </span>
 
         <span>
-          Prototipo independiente · Comercios
+          Comercios
           demostrativos
         </span>
       </footer>

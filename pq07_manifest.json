@@ -1,0 +1,18 @@
+{
+  "chapter": "IV",
+  "name": "Chapultepec",
+  "assets_path": "/assets/pq07/",
+  "assets": [
+    "antojitos_lago.png",
+    "artes_castillo.png",
+    "cafe_bosque.png",
+    "castillo.png",
+    "kiosk_chapultepec.png",
+    "lake.png",
+    "npc_v2.png",
+    "paved_path.png",
+    "player_v2.png",
+    "souvenirs_chapultepec.png",
+    "tree_bosque.png"
+  ]
+}
