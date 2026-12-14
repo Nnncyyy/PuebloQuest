@@ -16,7 +16,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     x: number,
     y: number
   ) {
-    super(scene, x, y, "player");
+    super(scene, x, y, scene.textures.exists("pq07-player") ? "pq07-player" : "player");
 
     scene.add.existing(this);
     scene.physics.add.existing(this);

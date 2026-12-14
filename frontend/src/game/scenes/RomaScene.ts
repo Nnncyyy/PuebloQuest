@@ -16,7 +16,9 @@ export class RomaScene extends Phaser.Scene {
  private visits = new Set<string>(); private points: {id:string;name:string;x:number;y:number;message:string;shop?:boolean}[]=[];
  private interest='cultura'; private dot!:Phaser.GameObjects.Arc; private markers: {id:string;dot:Phaser.GameObjects.Arc}[]=[];
  constructor(){super('RomaScene');}
- preload(){for(const p of places)this.load.image('roma-'+p.id,import.meta.env.BASE_URL+'assets/pq06/'+p.id+'.png');this.load.image('roma-pavement',import.meta.env.BASE_URL+'assets/pq03/pavement.png');this.load.image('roma-tree',import.meta.env.BASE_URL+'assets/pq03/tree.png');}
+ preload(){
+ this.load.image('pq07-player',import.meta.env.BASE_URL+'assets/pq07/player_v2.png');
+for(const p of places)this.load.image('roma-'+p.id,import.meta.env.BASE_URL+'assets/pq06/'+p.id+'.png');this.load.image('roma-pavement',import.meta.env.BASE_URL+'assets/pq03/pavement.png');this.load.image('roma-tree',import.meta.env.BASE_URL+'assets/pq03/tree.png');}
  create(){
   this.points=[];this.markers=[];this.visits=new Set(stats().found.filter(id=>places.some(p=>p.id===id)||['parque','fuente','avenida','codi3'].includes(id)));try{const v:unknown=JSON.parse(localStorage.getItem('pq-roma-visits')||'[]');if(Array.isArray(v))this.visits=new Set([...this.visits,...v.filter((x):x is string=>typeof x==='string')]);}catch{/* storage unavailable */}
   this.physics.world.setBounds(0,0,1440,1280);this.walls=this.physics.add.staticGroup();

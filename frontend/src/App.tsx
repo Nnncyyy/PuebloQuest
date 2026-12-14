@@ -82,7 +82,7 @@ function App() {
         </div>
 
         <span className="version">
-          ALPHA · 0.2.0
+          ALPHA · 0.9.0
         </span>
       </header>
 
@@ -90,7 +90,10 @@ function App() {
         <button className="codi-button" disabled={chapterNumber===1} onClick={()=>setChapterNumber(1)}>I · Zócalo</button>
         <button className="codi-button" disabled={chapterNumber===2} onClick={()=>setChapterNumber(2)}>II · Barrio Chino y Alameda</button>
         <button className="codi-button" disabled={chapterNumber===3} onClick={()=>setChapterNumber(3)}>III · Roma-Condesa</button>
-        <span className="location">{chapterNumber===1?'Centro Histórico':chapterNumber===2?'Sabores del mundo':'Distrito creativo'}</span>
+        <button className="codi-button" disabled={chapterNumber===4} onClick={()=>setChapterNumber(4)}>IV · Chapultepec</button>
+        <button className="codi-button" disabled={chapterNumber===5} onClick={()=>setChapterNumber(5)}>V · Xochimilco</button>
+        <button className="codi-button" disabled={chapterNumber===6} onClick={()=>setChapterNumber(6)}>VI · Reforma</button>
+        <span className="location">{chapterNumber===1?'Centro Histórico':chapterNumber===2?'Sabores del mundo':chapterNumber===3?'Distrito creativo':chapterNumber===4?'Entre naturaleza e historia':chapterNumber===5?'Raíces de México':'La ciudad del futuro'}</span>
       </nav>
       <section className="game-frame">
         <GameCanvas key={chapterNumber} chapter={chapterNumber} />

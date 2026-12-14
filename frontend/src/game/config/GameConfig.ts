@@ -1,3 +1,6 @@
+import { ReformaScene } from "../scenes/ReformaScene";
+import { XochimilcoScene } from "../scenes/XochimilcoScene";
+import { ChapultepecScene } from "../scenes/ChapultepecScene";
 import { RomaScene } from "../scenes/RomaScene";
 import { BarrioScene } from "../scenes/BarrioScene";
 
@@ -31,6 +34,6 @@ export function createGameConfig(
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
 
-    scene: [chapter === 3 ? RomaScene : chapter === 2 ? BarrioScene : PuebloScene],
+    scene: [chapter === 6 ? ReformaScene : chapter === 5 ? XochimilcoScene : chapter === 4 ? ChapultepecScene : chapter === 3 ? RomaScene : chapter === 2 ? BarrioScene : PuebloScene],
   };
 }

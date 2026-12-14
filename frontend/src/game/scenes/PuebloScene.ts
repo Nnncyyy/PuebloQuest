@@ -92,6 +92,8 @@ export class PuebloScene extends Phaser.Scene {
 
   // pq03-art-v1
   preload(): void {
+ this.load.image('pq07-player',import.meta.env.BASE_URL+'assets/pq07/player_v2.png');
+
     for (const key of ["catedral", "palacio", "cafe", "artesanias", "antojitos", "souvenirs", "pavement", "tree", "kiosk"]) {
       this.load.image("pq-art-" + key, import.meta.env.BASE_URL + "assets/pq03/" + key + ".png");
     }

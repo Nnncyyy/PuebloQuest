@@ -1,5 +1,5 @@
 const KEY='pq-unified-v1';
-export const chapterShops=[['cafe','artesanias','antojitos','souvenirs'],['dragon','te','dulces','farol'],['vinilo','jacaranda','libreria','atelier']];
+export const chapterShops=[['cafe','artesanias','antojitos','souvenirs'],['dragon','te','dulces','farol'],['vinilo','jacaranda','libreria','atelier'],['cafe_bosque','antojitos_lago','souvenirs_chapultepec','artes_castillo'],['flores_xoch','sabores_xoch','trajineras_xoch','chinampa_xoch'],['cafe_reforma','lab_reforma','galeria_reforma','tienda_reforma']];
 function read(key:string):string[]{try{const v:unknown=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'):[];}catch{return [];}}
 let memory:string[]=[];
 export function visits():string[]{return [...new Set([...memory,...read(KEY),...read('pq-passport-v1'),...read('pq-barrio-visits')])];}
