@@ -17,6 +17,12 @@ export class BarrioScene extends Phaser.Scene {
  private interest='cultura'; private dot!:Phaser.GameObjects.Arc; private markers: {id:string;dot:Phaser.GameObjects.Arc}[]=[];
  constructor(){super('BarrioScene');}
  preload(){
+    // PQ11 ART
+    if (!this.textures.exists('pq11-hero')) this.load.spritesheet('pq11-hero', import.meta.env.BASE_URL+'assets/pq11/hero_native.png',{frameWidth:32,frameHeight:48});
+    for (let i=0;i<4;i++) if (!this.textures.exists('pq11-citizen-'+i)) this.load.image('pq11-citizen-'+i,import.meta.env.BASE_URL+'assets/pq11/citizen_'+i+'.png');
+
+    this.load.spritesheet('pq10-walk',import.meta.env.BASE_URL+'assets/pq10/player_walk_native.png',{frameWidth:32,frameHeight:48});
+
  this.load.image('pq07-player',import.meta.env.BASE_URL+'assets/pq07/player_v2.png');
 for(const p of places)this.load.image("pq06-"+p.id,import.meta.env.BASE_URL+"assets/pq06/"+p.id+".png");this.load.image('barrio-pavement',import.meta.env.BASE_URL+'assets/pq03/pavement.png');this.load.image('barrio-tree',import.meta.env.BASE_URL+'assets/pq03/tree.png');}
  create(){
@@ -61,7 +67,7 @@ for(const p of places)this.load.image("pq06-"+p.id,import.meta.env.BASE_URL+"ass
  private label(x:number,y:number,s:string,depth=1){this.add.text(x,y,s,{fontFamily:'monospace',fontSize:'15px',color:'#fff0cf',backgroundColor:'#49352e',padding:{x:8,y:5}}).setOrigin(.5).setDepth(depth);}
  private block(x:number,y:number,w:number,h:number){this.walls.add(this.add.zone(x,y,w,h));}
  private point(id:string,name:string,x:number,y:number,message:string,shop=false){this.points.push({id,name,x,y,message,shop});this.add.circle(x,y,13,0xe2b55e).setStrokeStyle(2,0x815333).setDepth(y);this.add.text(x,y,'E',{fontSize:'14px',color:'#483221'}).setOrigin(.5).setDepth(y+1);}
- private shop(p:typeof places[number]){const {x,y,color}=p;this.add.image(x,y-12,'pq06-'+p.id).setDisplaySize(288,240);this.label(x,y-42,p.name,2);this.block(x,y,270,175);this.add.rectangle(x-64,y+111,23,37,color);this.add.circle(x-64,y+86,12,0xe4b38a);}
+ private shop(p:typeof places[number]){const {x,y}=p;this.add.image(x,y-12,'pq06-'+p.id).setDisplaySize(288,240);this.label(x,y-42,p.name,2);this.block(x,y,270,175);this.add.image(x-64,y+100,'pq11-citizen-'+(Math.abs(x+y)%4)).setDisplaySize(40,60).setDepth(y+125);}
  private refresh(){const count=places.filter(p=>this.visits.has(p.id)).length;this.hud.setText(`PuebloQuest · CAPÍTULO II\nEncuentro de culturas: ${Math.min(count,3)}/3 ${count>=3?'· ¡Completada!':''}    Nivel ${stats().level} · ${stats().xp} XP`);for(const m of this.markers)m.dot.setFillStyle(this.visits.has(m.id)?0x4ea46a:0xc45c47);}
  private recommend(){const next=coordinator.plan({interest:this.interest,visits:[...this.visits],position:{x:this.player.x,y:this.player.y}}).find(p=>!this.visits.has(p.id));this.dialogue.setText(next?`Luna recomienda: ${next.name}. ${next.reason}`:'¡Has descubierto todos los comercios!');}
  update(){if(!this.player||!this.hint)return;this.player.update();this.dot.setPosition(874+this.player.x/1440*172,100+this.player.y/1280*130);const p=this.points.find(q=>Phaser.Math.Distance.Between(q.x,q.y,this.player.x,this.player.y+24)<78);this.hint.setVisible(!!p).setText(p?`E · ${p.name}`:'');if(p&&Phaser.Input.Keyboard.JustDown(this.key)){this.visits.add(p.id);discover(p.id);try{localStorage.setItem('pq-barrio-visits',JSON.stringify([...this.visits]));}catch{/* storage unavailable */}this.refresh();this.dialogue.setText(`${p.name}: ${p.message}`);if(p.shop)window.dispatchEvent(new CustomEvent('puebloquest:shop',{detail:p.id}));if(p.id==='codi2')window.dispatchEvent(new CustomEvent('puebloquest:open-codi'));}}

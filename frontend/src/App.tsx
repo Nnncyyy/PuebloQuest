@@ -1,3 +1,7 @@
+// PQ10 ACTIVADO
+import StartScreen from "./components/pq10/StartScreen";
+import ChapterSelector from "./components/pq10/ChapterSelector";
+import "./styles/pq10.css";
 import GlobalProgress from "./components/GlobalProgress";
 import Explorer from "./components/Explorer";
 
@@ -14,6 +18,7 @@ import Checkout from "./components/Checkout";
 import "./App.css";
 
 function App() {
+  const [pqWelcome, setPqWelcome] = useState(true);
   const [chapterNumber, setChapterNumber] = useState(1);
   const [codiOpen, setCodiOpen] =
     useState(false);
@@ -42,6 +47,7 @@ function App() {
 
   return (
     <main className="app">
+      <StartScreen open={pqWelcome} onStart={()=>setPqWelcome(false)} />
       <nav className="navbar">
         <div className="nav-brand">
           PUEBLOQUEST
@@ -82,21 +88,20 @@ function App() {
         </div>
 
         <span className="version">
-          ALPHA · 0.9.0
+          BETA · 1.0.0
         </span>
       </header>
 
-      <nav className="nav-actions" aria-label="Capítulos jugables" style={{marginBottom:16,flexWrap:'wrap'}}>
-        <button className="codi-button" disabled={chapterNumber===1} onClick={()=>setChapterNumber(1)}>I · Zócalo</button>
-        <button className="codi-button" disabled={chapterNumber===2} onClick={()=>setChapterNumber(2)}>II · Barrio Chino y Alameda</button>
-        <button className="codi-button" disabled={chapterNumber===3} onClick={()=>setChapterNumber(3)}>III · Roma-Condesa</button>
-        <button className="codi-button" disabled={chapterNumber===4} onClick={()=>setChapterNumber(4)}>IV · Chapultepec</button>
-        <button className="codi-button" disabled={chapterNumber===5} onClick={()=>setChapterNumber(5)}>V · Xochimilco</button>
-        <button className="codi-button" disabled={chapterNumber===6} onClick={()=>setChapterNumber(6)}>VI · Reforma</button>
-        <span className="location">{chapterNumber===1?'Centro Histórico':chapterNumber===2?'Sabores del mundo':chapterNumber===3?'Distrito creativo':chapterNumber===4?'Entre naturaleza e historia':chapterNumber===5?'Raíces de México':'La ciudad del futuro'}</span>
-      </nav>
+      <ChapterSelector active={String(chapterNumber)} onSelect={key=>setChapterNumber(Number(key))} chapters={[
+ {key:"1",title:"El corazón de México",subtitle:"Zócalo"},
+ {key:"2",title:"Sabores del mundo",subtitle:"Barrio Chino y Alameda"},
+ {key:"3",title:"Distrito creativo",subtitle:"Roma-Condesa"},
+ {key:"4",title:"Entre naturaleza e historia",subtitle:"Chapultepec"},
+ {key:"5",title:"Raíces de México",subtitle:"Xochimilco"},
+ {key:"6",title:"La ciudad del futuro",subtitle:"Paseo de la Reforma"}
+ ]} />
       <section className="game-frame">
-        <GameCanvas key={chapterNumber} chapter={chapterNumber} />
+        {!pqWelcome && <GameCanvas key={chapterNumber} chapter={chapterNumber} />}
       </section>
 
       <GlobalProgress />

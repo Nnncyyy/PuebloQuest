@@ -92,10 +92,18 @@ export class PuebloScene extends Phaser.Scene {
 
   // pq03-art-v1
   preload(): void {
+    // PQ11 ART
+    this.load.image("pq11-lamp",import.meta.env.BASE_URL+"assets/pq11/lamp_post_hd.png");
+    if (!this.textures.exists('pq11-hero')) this.load.spritesheet('pq11-hero', import.meta.env.BASE_URL+'assets/pq11/hero_native.png',{frameWidth:32,frameHeight:48});
+    for (let i=0;i<4;i++) if (!this.textures.exists('pq11-citizen-'+i)) this.load.image('pq11-citizen-'+i,import.meta.env.BASE_URL+'assets/pq11/citizen_'+i+'.png');
+
+    this.load.spritesheet('pq10-walk',import.meta.env.BASE_URL+'assets/pq10/player_walk_native.png',{frameWidth:32,frameHeight:48});
+
  this.load.image('pq07-player',import.meta.env.BASE_URL+'assets/pq07/player_v2.png');
 
     for (const key of ["catedral", "palacio", "cafe", "artesanias", "antojitos", "souvenirs", "pavement", "tree", "kiosk"]) {
-      this.load.image("pq-art-" + key, import.meta.env.BASE_URL + "assets/pq03/" + key + ".png");
+      const upgrade: Record<string,string> = {catedral:'zocalo_cathedral_hd.png',cafe:'zocalo_cafe_portal_hd.png',artesanias:'zocalo_artesanias_hd.png',tree:'tree_city_hd.png',pavement:'plaza_tile_hd.png',kiosk:'codi_kiosk_premium.png'};
+      this.load.image("pq-art-" + key, import.meta.env.BASE_URL + (upgrade[key] ? 'assets/pq11/'+upgrade[key] : 'assets/pq03/'+key+'.png'));
     }
   }
 
@@ -243,7 +251,7 @@ export class PuebloScene extends Phaser.Scene {
   }
 
   private stoneArea(x: number, y: number, width: number, height: number, color: number = 0xd4c9ae): void {
-    this.add.tileSprite(x + width / 2, y + height / 2, width, height, "pq-art-pavement").setTileScale(2, 2).setTint(color === 0xd4c9ae ? 0xffffff : color === 0xded2b8 ? 0xffffff : 0xeee4d4);
+    this.add.tileSprite(x + width / 2, y + height / 2, width, height, "pq-art-pavement").setTileScale(0.5, 0.5).setTint(color === 0xd4c9ae ? 0xffffff : color === 0xded2b8 ? 0xffffff : 0xeee4d4);
   }
 
   private createLabel(
@@ -591,35 +599,8 @@ export class PuebloScene extends Phaser.Scene {
     this.addCollider(x,y+17,18,18);
   }
 
-  private createLamp(
-    x: number,
-    y: number
-  ): void {
-    const lamp = this.add.container(x, y);
-
-    lamp.add([
-      this.add.ellipse(
-        5, 5, 28, 10, 0x564b3c, 0.25
-      ),
-
-      this.add.rectangle(
-        0, -24, 5, 55, 0x454742
-      ),
-
-      this.add.rectangle(
-        0, -56, 19, 22, 0xf6db91
-      ).setStrokeStyle(3, 0x454742),
-
-      this.add.triangle(
-        0, -73,
-        0, 10,
-        24, 10,
-        12, 0,
-        0x454742
-      ),
-    ]);
-
-    lamp.setDepth(y + 5);
+  private createLamp(x: number, y: number): void {
+    this.add.image(x,y-32,'pq11-lamp').setDisplaySize(30,90).setDepth(y+5);
   }
 
   private createBench(
@@ -693,57 +674,9 @@ export class PuebloScene extends Phaser.Scene {
   // NPCS
   // =====================================
 
-  private createNPC(
-    x: number,
-    y: number,
-    color: number
-  ): void {
-    const npc = this.add.container(x, y);
-
-    npc.add([
-      this.add.ellipse(
-        0, 18, 32, 10, 0x514c3e, 0.2
-      ),
-
-      this.add.rectangle(
-        0, -19, 24, 16, 0x49382c
-      ),
-
-      this.add.rectangle(
-        0, -12, 19, 16, 0xe8b68d
-      ),
-
-      this.add.rectangle(
-        -4, -12, 2, 3, 0x302c39
-      ),
-
-      this.add.rectangle(
-        4, -12, 2, 3, 0x302c39
-      ),
-
-      this.add.rectangle(
-        0, 5, 24, 18, color
-      ),
-
-      this.add.rectangle(
-        -6, 19, 9, 10, 0x454b60
-      ),
-
-      this.add.rectangle(
-        6, 19, 9, 10, 0x454b60
-      ),
-    ]);
-
-    npc.setDepth(y + 25);
-
-    this.tweens.add({
-      targets: npc,
-      y: y - 2,
-      duration: 900,
-      yoyo: true,
-      repeat: -1,
-      ease: "Sine.easeInOut",
-    });
+  private createNPC(x: number, y: number, color: number): void {
+    const index = Math.abs(color) % 4;
+    this.add.image(x,y,'pq11-citizen-'+index).setDisplaySize(40,60).setDepth(y+25);
   }
 
   private createGuide(): void {

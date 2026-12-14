@@ -1,0 +1,17 @@
+{
+  "package": "11",
+  "name": "Art Upgrade",
+  "assets_path": "/assets/pq11/",
+  "assets": [
+    "codi_kiosk_premium.png",
+    "lamp_post_hd.png",
+    "npc_citizen_sheet.png",
+    "player_hero_sheet.png",
+    "plaza_tile_hd.png",
+    "tree_city_hd.png",
+    "zocalo_artesanias_hd.png",
+    "zocalo_cafe_portal_hd.png",
+    "zocalo_cathedral_hd.png"
+  ],
+  "note": "Visual upgrade base for premium look"
+}

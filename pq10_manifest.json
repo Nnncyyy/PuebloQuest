@@ -1,0 +1,7 @@
+{
+  "package": "10",
+  "name": "Pulido visual y UX",
+  "assets_path": "/assets/pq10/",
+  "components_path": "frontend/src/components/pq10/",
+  "style": "frontend/src/styles/pq10.css"
+}

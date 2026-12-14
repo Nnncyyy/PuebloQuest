@@ -2,6 +2,7 @@
 import Phaser from "phaser";
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
+  private pq11Facing = 0;
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
 
   private wasd: Record<
@@ -40,6 +41,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   update(): void {
+
+
     let horizontal = 0;
     let vertical = 0;
 
@@ -85,6 +88,18 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       direction.x,
       direction.y
     );
+    // PQ11 four-direction animation, original 32x48 physics frame.
+    if (this.scene.textures.exists('pq11-hero')) {
+      const moving = direction.lengthSq() > 0;
+      if (moving) this.pq11Facing = Math.abs(direction.x) > Math.abs(direction.y) ? (direction.x < 0 ? 1 : 2) : (direction.y < 0 ? 3 : 0);
+      const row = this.pq11Facing;
+      const key = 'pq11-walk-'+row;
+      this.setFlipX(false);
+      if (!this.scene.anims.exists(key)) this.scene.anims.create({key,frames:this.scene.anims.generateFrameNumbers('pq11-hero',{start:row*4,end:row*4+3}),frameRate:8,repeat:-1});
+      if (moving) this.play(key,true);
+      else { this.anims.stop(); this.setTexture('pq11-hero',row*4); }
+    }
+
 
     // Profundidad dinamica.
     this.setDepth(this.y + 30);
