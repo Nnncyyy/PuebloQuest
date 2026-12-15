@@ -95,6 +95,9 @@ export class PuebloScene extends Phaser.Scene {
 
   // pq03-art-v1
   preload(): void {
+ // PQ13C
+ for(const k of ['angel','diana','arco','hemiciclo','castillo','fuente','embarcadero','boat','bridge','jacaranda','bench','flag'])if(!this.textures.exists('pq13c-'+k))this.load.image('pq13c-'+k,import.meta.env.BASE_URL+'assets/pq13c/'+k+'.png');
+
  // PQ13B ACTIVE
  for(let i=0;i<11;i++)if(!this.textures.exists('pq13b-npc-'+i))this.load.image('pq13b-npc-'+i,import.meta.env.BASE_URL+'assets/pq13b/npc'+i+'.png');
  if(!this.textures.exists('pq13b-kiosk'))this.load.image('pq13b-kiosk',import.meta.env.BASE_URL+'assets/pq11/codi_kiosk_premium.png');
@@ -260,7 +263,7 @@ export class PuebloScene extends Phaser.Scene {
   }
 
   private stoneArea(x: number, y: number, width: number, height: number, color: number = 0xd4c9ae): void {
-    this.add.tileSprite(x + width / 2, y + height / 2, width, height, "pq-art-pavement").setTileScale(0.5, 0.5).setTint(color === 0xd4c9ae ? 0xffffff : color === 0xded2b8 ? 0xffffff : 0xeee4d4);
+    this.add.tileSprite(x + width / 2, y + height / 2, width, height, "pq-art-pavement").setTileScale(.32).setTint(color === 0xd4c9ae ? 0xffffff : color === 0xded2b8 ? 0xffffff : 0xeee4d4);
   }
 
   private createLabel(

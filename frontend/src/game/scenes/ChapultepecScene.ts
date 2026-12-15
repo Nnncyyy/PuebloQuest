@@ -20,6 +20,9 @@ export class ChapultepecScene extends Phaser.Scene {
  private interest='cultura'; private dot!:Phaser.GameObjects.Arc; private markers: {id:string;dot:Phaser.GameObjects.Arc}[]=[];
  constructor(){super('ChapultepecScene');}
  preload(){
+ // PQ13C
+ for(const k of ['angel','diana','arco','hemiciclo','castillo','fuente','embarcadero','boat','bridge','jacaranda','bench','flag'])if(!this.textures.exists('pq13c-'+k))this.load.image('pq13c-'+k,import.meta.env.BASE_URL+'assets/pq13c/'+k+'.png');
+
  // PQ13B ACTIVE
  for(let i=0;i<11;i++)if(!this.textures.exists('pq13b-npc-'+i))this.load.image('pq13b-npc-'+i,import.meta.env.BASE_URL+'assets/pq13b/npc'+i+'.png');
  if(!this.textures.exists('pq13b-kiosk'))this.load.image('pq13b-kiosk',import.meta.env.BASE_URL+'assets/pq11/codi_kiosk_premium.png');
@@ -35,7 +38,7 @@ for(const p of places)this.load.image('chap-'+p.id,import.meta.env.BASE_URL+'ass
 
   this.points=[];this.markers=[];this.visits=new Set(stats().found.filter(id=>places.some(p=>p.id===id)||['bosque','castillo','lago','codi4'].includes(id)));try{const v:unknown=JSON.parse(localStorage.getItem('pq-chap-visits')||'[]');if(Array.isArray(v))this.visits=new Set([...this.visits,...v.filter((x):x is string=>typeof x==='string')]);}catch{/* storage unavailable */}
   this.physics.world.setBounds(0,0,1440,1280);this.walls=this.physics.add.staticGroup();
-  this.add.rectangle(720,640,1440,1280,0x988b79);this.add.tileSprite(720,640,1440,1280,'chap-pavement').setTileScale(.65);
+  this.add.rectangle(720,640,1440,1280,0x988b79);this.add.tileSprite(720,640,1440,1280,'chap-pavement').setTileScale(.32);
   this.add.rectangle(720,220,1250,380,0x53754e).setStrokeStyle(10,0xe6d7b8);
   for(const x of [200,520,920,1240]){this.add.rectangle(x,220,66,370,0xd4c7a8);}
   this.add.rectangle(720,220,1240,80,0xd4c7a8);
@@ -43,9 +46,9 @@ for(const p of places)this.load.image('chap-'+p.id,import.meta.env.BASE_URL+'ass
   this.add.image(720,185,'chap-castillo').setDisplaySize(440,330);this.block(720,185,340,180);this.label(720,340,'CASTILLO DE CHAPULTEPEC');this.point('castillo','Castillo de Chapultepec',720,385,'Conoce el patrimonio histórico de México.');
   this.label(220,430,'BOSQUE DE CHAPULTEPEC');this.point('bosque','Bosque de Chapultepec',220,480,'Explora los jardines y senderos.');
   this.add.image(720,535,'chap-lake').setDisplaySize(420,240);this.block(720,535,340,150);this.point('lago','Lago de Chapultepec',720,680,'Disfruta el paisaje del lago.');
-  this.add.tileSprite(720,960,310,550,'chap-pavement').setTileScale(.65);this.label(720,1240,'PASEO DEL BOSQUE');
+  this.label(720,1240,'PASEO DEL BOSQUE');
   for(const p of places){this.shop(p);this.point(p.id,p.name,p.x,p.y+115,p.items,true);}
-  for(const y of [700,900,1080])for(const x of [480,960]){this.add.image(x,y-25,'chap-tree').setDisplaySize(85,112).setDepth(y+25);this.block(x,y+15,18,18);this.add.rectangle(x+58,y,45,12,0x8e6650).setStrokeStyle(2,0x483b35);}
+  for(const y of [700,900,1080])for(const x of [480,960]){this.add.image(x,y-25,'chap-tree').setDisplaySize(85,112).setDepth(y+25);this.block(x,y+15,18,18);this.add.image(x+58,y,'pq13c-bench').setDisplaySize(54,38).setDepth(y+20);}
   this.add.image(720,1100,'chap-kiosk_chapultepec').setDisplaySize(120,144);this.label(720,1090,'CoDi');this.block(720,1110,135,88);this.point('codi4','Kiosco CoDi',720,1180,'Conoce cómo funcionan los cobros digitales.');
   if(!this.textures.exists('player')){const g=this.add.graphics();g.fillStyle(0x49382c);g.fillRect(6,0,20,12);g.fillStyle(0xe8b88d);g.fillRect(7,10,18,12);g.fillStyle(0x287d78);g.fillRect(4,22,24,13);g.fillStyle(0x35445d);g.fillRect(7,35,8,12);g.fillRect(17,35,8,12);g.generateTexture('player',32,48);g.destroy();}
   this.player=new Player(this,720,825);this.player.setTexture("pq07-player");this.physics.add.collider(this.player,this.walls);this.cameras.main.setBounds(0,0,1440,1280);this.cameras.main.startFollow(this.player,true,.1,.1);

@@ -20,6 +20,9 @@ export class XochimilcoScene extends Phaser.Scene {
  private interest='cultura'; private dot!:Phaser.GameObjects.Arc; private markers: {id:string;dot:Phaser.GameObjects.Arc}[]=[];
  constructor(){super('XochimilcoScene');}
  preload(){
+ // PQ13C
+ for(const k of ['angel','diana','arco','hemiciclo','castillo','fuente','embarcadero','boat','bridge','jacaranda','bench','flag'])if(!this.textures.exists('pq13c-'+k))this.load.image('pq13c-'+k,import.meta.env.BASE_URL+'assets/pq13c/'+k+'.png');
+
  // PQ13B ACTIVE
  for(let i=0;i<11;i++)if(!this.textures.exists('pq13b-npc-'+i))this.load.image('pq13b-npc-'+i,import.meta.env.BASE_URL+'assets/pq13b/npc'+i+'.png');
  if(!this.textures.exists('pq13b-kiosk'))this.load.image('pq13b-kiosk',import.meta.env.BASE_URL+'assets/pq11/codi_kiosk_premium.png');
@@ -36,7 +39,7 @@ for(const p of places)this.load.image('xoch-'+p.id,import.meta.env.BASE_URL+'ass
   this.points=[];this.markers=[];this.visits=new Set(stats().found.filter(id=>places.some(p=>p.id===id)||['chinampas','embarcadero','canal','codi5'].includes(id)));try{const v:unknown=JSON.parse(localStorage.getItem('pq-xoch-visits')||'[]');if(Array.isArray(v))this.visits=new Set([...this.visits,...v.filter((x):x is string=>typeof x==='string')]);}catch{/* storage unavailable */}
   this.physics.world.setBounds(0,0,1440,1280);this.walls=this.physics.add.staticGroup();
   this.add.rectangle(720,640,1440,1280,0x759b60);
-  this.add.tileSprite(720,640,1440,1280,'xoch-pavement').setTileScale(.65);
+  this.add.tileSprite(720,640,1440,1280,'xoch-pavement').setTileScale(.32);
   this.add.rectangle(720,220,1300,370,0x557b47).setStrokeStyle(8,0xc2a877);
   for(const x of [170,420,970,1220])for(let i=0;i<5;i++){this.add.rectangle(x,95+i*45,180,28,0x68553b);for(let j=0;j<8;j++)this.add.circle(x-75+j*21,95+i*45,8,[0xd96f98,0xf0bd55,0xeae3ba][(i+j)%3]);}
   this.add.image(720,205,'xoch-embarcadero').setDisplaySize(330,220);this.block(720,205,290,155);this.label(720,332,'EMBARCADERO');this.point('embarcadero','Embarcadero',720,380,'Conoce las trajineras de Xochimilco.');
@@ -44,11 +47,11 @@ for(const p of places)this.load.image('xoch-'+p.id,import.meta.env.BASE_URL+'ass
   const water=this.add.tileSprite(720,510,1440,180,'xoch-canal');this.tweens.add({targets:water,tilePositionX:64,duration:4200,repeat:-1,yoyo:true});
   this.block(300,510,600,180);this.block(1140,510,600,180);
   for(const x of [300,1120]){const boat=this.add.image(x,510,'xoch-boat').setDisplaySize(190,95);this.tweens.add({targets:boat,x:x+70,duration:3400,yoyo:true,repeat:-1});}
-  this.add.rectangle(720,510,240,200,0xa78556).setStrokeStyle(5,0x654832);for(let y=420;y<610;y+=16)this.add.rectangle(720,y,230,3,0x705438);this.label(720,610,'PUENTE PEATONAL');
+  this.add.image(720,510,'pq13c-bridge').setDisplaySize(240,200);this.label(720,610,'PUENTE PEATONAL');
   this.point('canal','Canales de Xochimilco',720,650,'Las trajineras recorren los canales; cruza por el puente.');
-  this.add.tileSprite(720,960,310,550,'xoch-pavement').setTileScale(.65);this.label(720,1240,'MERCADO DE XOCHIMILCO');
+  this.label(720,1240,'MERCADO DE XOCHIMILCO');
   for(const p of places){this.shop(p);this.point(p.id,p.name,p.x,p.y+115,p.items,true);}
-  for(const y of [700,900,1080])for(const x of [480,960]){this.add.image(x,y-25,'xoch-tree').setDisplaySize(85,112).setDepth(y+25);this.block(x,y+15,18,18);this.add.rectangle(x+58,y,45,12,0x8e6650).setStrokeStyle(2,0x483b35);}
+  for(const y of [700,900,1080])for(const x of [480,960]){this.add.image(x,y-25,'xoch-tree').setDisplaySize(85,112).setDepth(y+25);this.block(x,y+15,18,18);this.add.image(x+58,y,'pq13c-bench').setDisplaySize(54,38).setDepth(y+20);}
   this.add.image(720,1100,'xoch-kiosk_xochimilco').setDisplaySize(120,144);this.label(720,1090,'CoDi');this.block(720,1110,135,88);this.point('codi5','Kiosco CoDi',720,1180,'Conoce cómo funcionan los cobros digitales.');
   if(!this.textures.exists('player')){const g=this.add.graphics();g.fillStyle(0x49382c);g.fillRect(6,0,20,12);g.fillStyle(0xe8b88d);g.fillRect(7,10,18,12);g.fillStyle(0x287d78);g.fillRect(4,22,24,13);g.fillStyle(0x35445d);g.fillRect(7,35,8,12);g.fillRect(17,35,8,12);g.generateTexture('player',32,48);g.destroy();}
   this.player=new Player(this,720,825);this.player.setTexture("pq07-player");this.physics.add.collider(this.player,this.walls);this.cameras.main.setBounds(0,0,1440,1280);this.cameras.main.startFollow(this.player,true,.1,.1);

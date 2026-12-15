@@ -20,6 +20,9 @@ export class BarrioScene extends Phaser.Scene {
  private interest='cultura'; private dot!:Phaser.GameObjects.Arc; private markers: {id:string;dot:Phaser.GameObjects.Arc}[]=[];
  constructor(){super('BarrioScene');}
  preload(){
+ // PQ13C
+ for(const k of ['angel','diana','arco','hemiciclo','castillo','fuente','embarcadero','boat','bridge','jacaranda','bench','flag'])if(!this.textures.exists('pq13c-'+k))this.load.image('pq13c-'+k,import.meta.env.BASE_URL+'assets/pq13c/'+k+'.png');
+
  // PQ13B ACTIVE
  for(let i=0;i<11;i++)if(!this.textures.exists('pq13b-npc-'+i))this.load.image('pq13b-npc-'+i,import.meta.env.BASE_URL+'assets/pq13b/npc'+i+'.png');
  if(!this.textures.exists('pq13b-kiosk'))this.load.image('pq13b-kiosk',import.meta.env.BASE_URL+'assets/pq11/codi_kiosk_premium.png');
@@ -37,24 +40,21 @@ for(const p of places)this.load.image("pq06-"+p.id,import.meta.env.BASE_URL+"ass
 
   this.points=[];this.markers=[];this.visits=new Set(stats().found.filter(id=>places.some(p=>p.id===id)||["hemiciclo","alameda","arco","codi2"].includes(id)));try{const v:unknown=JSON.parse(localStorage.getItem('pq-barrio-visits')||'[]');if(Array.isArray(v))this.visits=new Set([...this.visits,...v.filter((x):x is string=>typeof x==='string')]);}catch{/* storage unavailable */}
   this.physics.world.setBounds(0,0,1440,1280);this.walls=this.physics.add.staticGroup();
-  this.add.rectangle(720,640,1440,1280,0x988b79);this.add.tileSprite(720,640,1440,1280,'barrio-pavement').setTileScale(.65);
+  this.add.rectangle(720,640,1440,1280,0x988b79);this.add.tileSprite(720,640,1440,1280,'barrio-pavement').setTileScale(.32);
   this.add.rectangle(720,220,1250,380,0x53754e).setStrokeStyle(10,0xe6d7b8);
   for(const x of [200,520,920,1240]){this.add.rectangle(x,220,66,370,0xd4c7a8);}
   this.add.rectangle(720,220,1240,80,0xd4c7a8);
   for(const x of [115,350,600,840,1090,1325])for(const y of [100,335]){this.add.image(x,y-20,'barrio-tree').setDisplaySize(80,100).setDepth(y+20);this.block(x,y+15,20,20);}
   // Hemiciclo, representación simplificada.
-  this.add.rectangle(720,110,330,110,0xeee5d5).setStrokeStyle(4,0x9c9586);
-  for(let i=0;i<8;i++){this.add.rectangle(575+i*41,115,14,88,0xf8f1df).setStrokeStyle(2,0xc0b8a9);}
-  this.add.rectangle(720,165,350,16,0xd1c8b8);this.block(720,110,330,110);
+  this.add.image(720,110,'pq13c-hemiciclo').setDisplaySize(350,210);this.block(720,110,330,110);
   this.label(720,185,'HEMICICLO A JUÁREZ');this.point('hemiciclo','Hemiciclo a Juárez',720,228,'Monumento ubicado en la Alameda Central.');
   this.label(720,365,'ALAMEDA CENTRAL');this.point('alameda','Alameda Central',720,405,'Un espacio histórico de paseo y encuentro.');
   this.add.rectangle(720,475,1440,115,0x6b6a68);for(let x=40;x<1440;x+=100)this.add.rectangle(x,475,55,5,0xe7d6a0);
   this.label(180,475,'AV. JUÁREZ');
   // Arco abierto: sólo los pilares tienen colisión.
-  for(const x of [575,865]){this.add.rectangle(x,590,35,150,0xa52d32).setStrokeStyle(5,0x6c292b);this.add.rectangle(x,650,45,20,0xc7a061);this.block(x,650,35,24);}
-  const roof=this.add.graphics().setDepth(670);roof.fillStyle(0x65252c);roof.fillPoints([{x:530,y:540},{x:575,y:510},{x:865,y:510},{x:910,y:540},{x:870,y:557},{x:570,y:557}],true);roof.fillStyle(0xe0ad55);roof.fillRect(565,548,310,8);roof.fillStyle(0xa73335);roof.fillRect(585,559,270,42);
+  for(const x of [575,865])this.block(x,650,35,24);this.add.image(720,565,'pq13c-arco').setDisplaySize(390,215).setDepth(670);
   this.label(720,577,'BARRIO CHINO',675);this.point('arco','Arco del Barrio Chino',720,680,'La calle Dolores conecta tradiciones chinas y mexicanas.');
-  this.add.tileSprite(720,960,310,550,'barrio-pavement').setTileScale(.65);this.label(720,1240,'CALLE DOLORES');
+  this.label(720,1240,'CALLE DOLORES');
   for(const p of places){this.shop(p);this.point(p.id,p.name,p.x,p.y+115,p.items,true);}
   for(const y of [720,900,1080]){this.add.line(0,0,420,y,1020,y,0x654b40).setOrigin(0);for(let x=450;x<=990;x+=90){this.add.ellipse(x,y+12,22,29,0xc0363f).setStrokeStyle(2,0xe7b760).setDepth(y+35);this.add.rectangle(x,y+29,4,10,0xe7b760).setDepth(y+35);}}
   this.add.image(720,1100,'pq13b-kiosk').setDisplaySize(120,144);this.label(720,1090,'CoDi');this.block(720,1110,135,88);this.point('codi2','Kiosco CoDi',720,1180,'Conoce cómo funcionan los cobros digitales.');
