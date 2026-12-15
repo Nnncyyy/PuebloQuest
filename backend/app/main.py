@@ -9,7 +9,13 @@ from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / '.env')
-DB = ROOT / 'puebloquest_orders.sqlite3'
+DB = Path(
+    os.getenv(
+        "PQ_DB_PATH",
+        str(ROOT / "puebloquest_orders.sqlite3")
+    )
+)
+DB.parent.mkdir(parents=True, exist_ok=True)
 PRICE = Decimal('0.01')
 app = FastAPI(title='PuebloQuest')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'] + [x.strip() for x in os.getenv('PQ_FRONTEND_ORIGINS','').split(',') if x.strip()], allow_methods=['GET','POST'], allow_headers=['Content-Type'])
