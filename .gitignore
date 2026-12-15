@@ -232,3 +232,15 @@ __pycache__/
 dist/
 
 pey_test_qr.png
+
+
+pq*-backup*/
+*.sqlite
+*.sqlite3
+*.db
+pey_test_qr.png
+__pycache__/
+.env.*
+!.env.example
+.venv/
+node_modules/
