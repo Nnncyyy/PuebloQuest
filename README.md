@@ -29,6 +29,9 @@ El juego cuenta con 24 establecimientos demostrativos, misiones, experiencia, ni
 
 *Captura real de una versión de desarrollo; no representa necesariamente todos los ajustes finales.*
 
+<img width="1304" height="866" alt="iamg2" src="https://github.com/user-attachments/assets/27e8850f-cca2-4038-b722-48135b935dce" />
+
+
 ## Cómo jugar
 
 | Control | Acción |
