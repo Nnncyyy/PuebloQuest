@@ -95,3 +95,7 @@ Configura las variables del backend en un archivo privado `backend/.env` o en el
 ## Alcance y componentes de terceros
 
 Prototipo construido para Hackatón México 2026. Emplea frameworks y servicios de terceros, incluida la API de pey, y recursos visuales desarrollados con asistencia de IA generativa. Las recomendaciones se basan en reglas y agentes, no en un modelo neuronal entrenado. CoDi es una marca de Banco de México. No se afirma patrocinio ni afiliación comercial con los negocios representados.
+
+## Interfaz Final
+<img width="1536" height="1024" alt="PuebloQuest_ Six Chilango Adventures" src="https://github.com/user-attachments/assets/00a978c0-54c1-4c0a-8564-71f86a914102" />
+
